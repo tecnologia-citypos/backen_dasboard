@@ -17,8 +17,8 @@ creds = service_account.Credentials.from_service_account_file('credenciales_goog
 drive_service = build('drive', 'v3', credentials=creds)
 sheets_service = build('sheets', 'v4', credentials=creds)
 
-SUPABASE_URL = os.environ["SUPABASE_URL"]
-SUPABASE_KEY = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+SUPABASE_URL = "https://ycookurixsbiugothhcm.supabase.co"
+SUPABASE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 # 2. IDs REALES DE TUS ARCHIVOS EN GOOGLE DRIVE

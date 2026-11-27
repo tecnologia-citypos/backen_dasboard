@@ -15,7 +15,9 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
       - name: Crear archivo de credenciales Google
-        run: echo '${{ secrets.GOOGLE_CREDENTIALS_JSON }}' > credenciales_google.json
+        env:
+          GOOGLE_CREDS: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
+        run: printf '%s' "$GOOGLE_CREDS" > credenciales_google.json
       - name: Ejecutar sincronización
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
